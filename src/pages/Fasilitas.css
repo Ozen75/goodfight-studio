@@ -15,7 +15,7 @@
 .gf-fas__card:hover { box-shadow: 0 14px 28px rgba(35,26,20,.14); }
 .gf-fas__card:focus-visible { outline: 3px solid #e0a03e; outline-offset: 3px; }
 
-/* FOTO + LAPISAN GOLD saat diklik */
+/* FOTO */
 .gf-fas__img { position: relative; aspect-ratio: 16 / 10; background: #231a14; overflow: hidden; }
 .gf-fas__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gf-fas__img::after { content: ""; position: absolute; inset: 0; background: #e0a03e; opacity: 0; transition: opacity .25s ease; }
@@ -63,14 +63,13 @@
 @keyframes gfFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes gfPop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
 
-/* LAPTOP / DESKTOP: foto kiri, fasilitas kanan */
+
 @media (min-width: 761px) {
   .gf-fas__dialog-scroll { flex-direction: row; align-items: flex-start; }
   .gf-fas__dialog-left { flex: 1.1 1 0; }
   .gf-fas__dialog-body { flex: 1 1 0; }
 }
 
-/* HP / TABLET: semua ditumpuk */
 @media (max-width: 760px) {
   .gf-fas__dialog-body { padding: 18px 18px 22px; }
   .gf-fas__dialog-body h2 { font-size: 20px; }
