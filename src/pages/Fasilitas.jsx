@@ -6,7 +6,6 @@ import { Footer } from "./Home";
 import "./Home.css";
 import "./Fasilitas.css";
 
-// Foto dari folder assets/fas (foto asli studio)
 import drumImg from "../assets/fas/drum.jpg";
 import gitarImg from "../assets/fas/gitar.jpg";
 import bassImg from "../assets/fas/bass.jpg";
@@ -18,7 +17,7 @@ import ruanganImg from "../assets/fas/ruangan.jpg";
 const TARIF_PER_JAM = 90000;
 
 // ====== DATA RUANGAN ======
-// Booking dilakukan per ruangan. Untuk menambah ruangan, copy satu blok di bawah.
+// Booking dilakukan per ruangan. 
 const rooms = [
   {
     id: "latihan",
@@ -44,7 +43,6 @@ export default function Fasilitas() {
   const [activeImg, setActiveImg] = useState(0);
   const [pressedId, setPressedId] = useState(null);
 
-  // Cover berubah warna sebentar, lalu pop-up terbuka
   const handleRoomClick = (room) => {
     setPressedId(room.id);
     setTimeout(() => {
