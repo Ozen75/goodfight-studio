@@ -2,9 +2,10 @@ import {
   FaRegCalendarAlt, FaRegEdit, FaQrcode, FaRegCheckCircle, FaMusic,
   FaMapMarkerAlt, FaWhatsapp, FaInstagram, FaTiktok, FaAngleRight,
 } from "react-icons/fa";
+import Navbar from "../components/Navbar";
 import "./Home.css";
 
-// ====== GANTI PATH GAMBAR SESUAI FILE KAMU (taruh di src/assets) ======
+// ====== GAMBAR (taruh di src/assets) ======
 import studioImg from "../assets/studio.jpg";
 import riffAi from "../assets/riff-ai.png";
 
@@ -14,6 +15,8 @@ const INSTAGRAM_LINK = "https://www.instagram.com/USERNAME_KAMU/"; // TODO: gant
 const TIKTOK_LINK = "https://www.tiktok.com/@USERNAME_KAMU"; // TODO: ganti username
 const MAPS_LINK = "https://maps.app.goo.gl/XXXXXXXX"; // TODO: ganti link Google Maps
 
+const ALAMAT = "Jl. Kutilang, Sei Sikambing B, Kec. Medan Sunggal, Kota Medan, Sumatera Utara";
+
 const steps = [
   { icon: <FaRegCalendarAlt />, title: "Pengecekan Jadwal", desc: "Untuk ketersediaan cek ikutur / real-time." },
   { icon: <FaRegEdit />, title: "Pengisian Form Booking", desc: "Pilih jam, durasi, dan isi data diri form." },
@@ -21,20 +24,6 @@ const steps = [
   { icon: <FaRegCheckCircle />, title: "Konfirmasi Booking", desc: "Linker/info buku konfirmasi via WhatsApp." },
   { icon: <FaMusic />, title: "Pelaksanaan Latihan", desc: "Datang tepat jadwal." },
 ];
-
-export function Navbar() {
-  return (
-    <header className="gf-nav">
-      <div className="gf-logo gf-nav__logo">Good Fight<span>Studio</span></div>
-      <nav className="gf-nav__links">
-        <a href="/" className="active">Home</a>
-        <a href="/fasilitas">Fasilitas</a>
-        <a href="/booking">Booking</a>
-      </nav>
-      <span className="gf-nav__accent" />
-    </header>
-  );
-}
 
 export function Footer() {
   return (
@@ -84,7 +73,7 @@ export default function Home() {
           </a>
           <p className="gf-address">
             <FaMapMarkerAlt />
-            <span>Jl. Sekipong, Titi Sbombong & K Ic, Medan Sengpal,<br />Baok Militan, Sumatera Utara</span>
+            <span>{ALAMAT}</span>
           </p>
         </div>
         <div className="gf-hero__img">
