@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaCalendarAlt, FaCheckCircle, FaClock, FaMusic, FaTimes } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import { Footer } from "./Home";
 import "./Home.css";
+import { saveBooking } from "../utils/payment";
 import "./Booking.css";
 
 const TARIF_PER_JAM = 90000;
@@ -42,6 +44,7 @@ function handleInvalid(event) {
 
 export default function Booking() {
   const [booking, setBooking] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!booking) return undefined;
@@ -66,6 +69,7 @@ export default function Booking() {
 
     setBooking({
       name: formData.get("name"),
+      band: formData.get("band"),
       phone: formData.get("phone"),
       date: formData.get("date"),
       time: formData.get("time"),
@@ -104,6 +108,10 @@ export default function Booking() {
             <label>
               Nama pemesan
               <input name="name" type="text" autoComplete="name" placeholder="Nama lengkap" required />
+            </label>
+            <label>
+              Nama band / komunitas (opsional)
+              <input name="band" type="text" placeholder="Contoh: The Rockers" />
             </label>
             <label>
               Nomor WhatsApp
@@ -192,6 +200,16 @@ export default function Booking() {
               <div><dt>Estimasi biaya</dt><dd>{rupiah(booking.total)}</dd></div>
               {booking.notes && <div><dt>Catatan</dt><dd>{booking.notes}</dd></div>}
             </dl>
+            <button
+              className="gf-btn gf-btn--gold gf-booking__submit"
+              type="button"
+              onClick={() => {
+                saveBooking(booking);
+                navigate("/payment");
+              }}
+            >
+              Lanjut ke pembayaran
+            </button>
             <button className="gf-booking__edit" type="button" onClick={() => setBooking(null)}>
               Kembali ke form
             </button>
