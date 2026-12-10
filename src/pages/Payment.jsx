@@ -102,6 +102,7 @@ export default function Payment() {
       date: booking.date,
       time: booking.time,
       duration: booking.duration,
+      notes: booking.notes,
       total: booking.total,
       payType,
       amount,
@@ -113,8 +114,8 @@ export default function Payment() {
       await submitPayment(record, file);
       clearBooking();
       setDone(record);
-    } catch {
-      setError("Terjadi kesalahan saat mengirim. Coba lagi.");
+    } catch (err) {
+      setError(err.message || "Terjadi kesalahan saat mengirim. Coba lagi.");
     } finally {
       setLoading(false);
     }

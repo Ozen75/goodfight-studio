@@ -1,18 +1,67 @@
-.gfn { position: sticky; top: 0; z-index: 40; background: #fdf1e0; border-bottom: 1px solid rgba(224,160,62,.25); font-family: "Inter", sans-serif; }
-.gfn__bar { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 14px 20px; }
-.gfn__logo { font-style: italic; font-weight: 900; text-transform: uppercase; line-height: .95; font-size: 15px; color: #1b1410; text-decoration: none; transform: rotate(-4deg); transform-origin: left center; }
-.gfn__logo span { display: block; margin-left: 6px; }
-.gfn__links { display: flex; gap: 6px; }
-.gfn__links a { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2b2118; text-decoration: none; transition: background .2s, color .2s; }
-.gfn__links a:hover { background: rgba(224,160,62,.15); }
-.gfn__links a.active { background: #e0a03e; color: #fff; }
-.gfn__toggle { display: none; background: #231a14; color: #fff; border: 0; width: 40px; height: 40px; border-radius: 10px; font-size: 16px; cursor: pointer; place-items: center; }
-.gfn__drawer { display: none; }
+.gfn {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  background: #fdf1e0;
+  border-bottom: 1px solid rgba(224, 160, 62, 0.25);
+  font-family: "Inter", sans-serif;
+}
 
-@media (max-width: 720px) {
-  .gfn__links { display: none; }
-  .gfn__toggle { display: grid; }
-  .gfn__drawer { display: flex; flex-direction: column; gap: 4px; padding: 8px 16px 16px; border-top: 1px solid rgba(224,160,62,.25); }
-  .gfn__drawer a { padding: 12px 14px; border-radius: 10px; font-size: 15px; font-weight: 600; color: #2b2118; text-decoration: none; background: #fff; }
-  .gfn__drawer a.active { background: #e0a03e; color: #fff; }
+.gfn__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 1100px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+
+.gfn__logo {
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: 15px;
+  color: #1b1410;
+  text-decoration: none;
+  transform: rotate(-4deg);
+  transform-origin: left center;
+}
+
+.gfn__logo span {
+  display: block;
+  margin-left: 6px;
+}
+
+.gfn__links {
+  display: flex;
+  gap: 6px;
+}
+
+.gfn__links a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b2118;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.gfn__links a:hover {
+  background: rgba(224, 160, 62, 0.15);
+}
+
+.gfn__links a.active {
+  background: #e0a03e;
+  color: #fff;
+}
+
+.gfn__toggle,
+.gfn__drawer {
+  display: none;
 }

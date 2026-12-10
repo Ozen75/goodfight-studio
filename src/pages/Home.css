@@ -145,3 +145,16 @@
   .gf-nav__links { gap: 12px; font-size: 12px; }
   .gf-price { font-size: 20px; }
 }
+
+/* src/pages/Home.css */
+.btn-harga {
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-harga:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}

@@ -1,1 +1,21 @@
+* {
+  box-sizing: border-box;
+}
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 1280px;
+  background-color: #fdf1e0;
+}
+
+body {
+  padding-top: 58px;
+}
+
+.gf-home {
+  width: 100%;
+  min-width: 1280px;
+}

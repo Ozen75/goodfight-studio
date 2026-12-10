@@ -1,3 +1,4 @@
+import { useState, useRef } from "react";
 import {
   FaRegCalendarAlt, FaRegEdit, FaQrcode, FaRegCheckCircle, FaMusic,
   FaMapMarkerAlt, FaWhatsapp, FaInstagram, FaTiktok, FaAngleRight,
@@ -24,6 +25,86 @@ const steps = [
   { icon: <FaRegCheckCircle />, title: "Konfirmasi Booking", desc: "Linker/info buku konfirmasi via WhatsApp." },
   { icon: <FaMusic />, title: "Pelaksanaan Latihan", desc: "Datang tepat jadwal." },
 ];
+
+function DraggableChatbot({ onOpenChat }) {
+  const [pos, setPos] = useState({
+    x: window.innerWidth - 150,
+    y: window.innerHeight - 150,
+  });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragOffset = useRef({ x: 0, y: 0 });
+  const hasMoved = useRef(false);
+
+  const handlePointerDown = (e) => {
+    setIsDragging(true);
+    hasMoved.current = false;
+    dragOffset.current = {
+      x: e.clientX - pos.x,
+      y: e.clientY - pos.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMove = (e) => {
+    if (!isDragging) return;
+
+    const nextX = e.clientX - dragOffset.current.x;
+    const nextY = e.clientY - dragOffset.current.y;
+
+    if (Math.abs(nextX - pos.x) > 5 || Math.abs(nextY - pos.y) > 5) {
+      hasMoved.current = true;
+    }
+
+    const maxX = window.innerWidth - 110;
+    const maxY = window.innerHeight - 110;
+    setPos({
+      x: Math.min(Math.max(10, nextX), maxX),
+      y: Math.min(Math.max(10, nextY), maxY),
+    });
+  };
+
+  const handlePointerUp = (e) => {
+    setIsDragging(false);
+    e.currentTarget.releasePointerCapture(e.pointerId);
+  };
+
+  const handleClick = () => {
+    if (!hasMoved.current && onOpenChat) {
+      onOpenChat();
+    }
+  };
+
+  return (
+    <div
+      className="gf-ai"
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onClick={handleClick}
+      style={{
+        position: "fixed",
+        left: `${pos.x}px`,
+        top: `${pos.y}px`,
+        right: "auto",
+        bottom: "auto",
+        zIndex: 9999,
+        cursor: isDragging ? "grabbing" : "grab",
+        userSelect: "none",
+        touchAction: "none",
+      }}
+    >
+      <div className="gf-ai__bubble">Ada yang bisa dibantu?</div>
+      <button
+        type="button"
+        className="gf-ai__btn"
+        aria-label="Buka RIFF-AI"
+        style={{ cursor: isDragging ? "grabbing" : "grab" }}
+      >
+        <img src={riffAi} alt="RIFF-AI" draggable={false} />
+      </button>
+    </div>
+  );
+}
 
 export function Footer() {
   return (
@@ -89,7 +170,9 @@ export default function Home() {
           <p className="gf-service__desc">
             Tempat latihan terbaik untuk kamu beratihan, berkarya, dan tampil lebih percaya diri.
           </p>
-          <div className="gf-price">Rp 90.000 <small>/jam</small></div>
+          <a href="/booking" className="gf-price">
+            Rp 90.000 <small>/jam</small>
+          </a>
         </div>
 
         <div className="gf-service__right">
@@ -111,13 +194,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Chatbot RIFF-AI */}
-      <div className="gf-ai">
-        <div className="gf-ai__bubble">Ada yang bisa dibantu?</div>
-        <button className="gf-ai__btn" aria-label="Buka RIFF-AI">
-          <img src={riffAi} alt="RIFF-AI" />
-        </button>
-      </div>
+      {/* Chatbot RIFF-AI (Bisa digeser) */}
+      <DraggableChatbot />
 
       <Footer />
     </div>

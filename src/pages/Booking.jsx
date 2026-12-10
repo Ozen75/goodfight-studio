@@ -6,6 +6,7 @@ import { Footer } from "./Home";
 import "./Home.css";
 import { saveBooking } from "../utils/payment";
 import "./Booking.css";
+import { checkAvailability } from "../services/paymentApi";
 
 const TARIF_PER_JAM = 90000;
 const ROOM_NAME = "Ruang Latihan ber-AC";
@@ -220,4 +221,34 @@ export default function Booking() {
       <Footer />
     </div>
   );
+}
+
+async function handleSubmit(event) {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const date = formData.get("date");
+  const time = formData.get("time");
+  const duration = Number(formData.get("duration"));
+
+  try {
+    const check = await checkAvailability(date, time, duration);
+    if (!check.available) {
+      alert(check.message);
+      return;
+    }
+  } catch (err) {
+    alert(err.message);
+    return;
+  }
+
+  setBooking({
+    name: formData.get("name"),
+    band: formData.get("band"),
+    phone: formData.get("phone"),
+    date,
+    time,
+    duration,
+    notes: formData.get("notes"),
+    total: duration * TARIF_PER_JAM,
+  });
 }
