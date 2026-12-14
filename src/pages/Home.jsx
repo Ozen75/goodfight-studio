@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import Chatbot from "../components/Chatbot";
 import {
   FaRegCalendarAlt, FaRegEdit, FaQrcode, FaRegCheckCircle, FaMusic,
   FaMapMarkerAlt, FaWhatsapp, FaInstagram, FaTiktok, FaAngleRight,
@@ -136,6 +137,7 @@ export function Footer() {
 }
 
 export default function Home() {
+  const [isChatOpen, setIsChatOpen] = useState(false);
   return (
     <div className="gf-home">
       <Navbar />
@@ -195,8 +197,8 @@ export default function Home() {
       </section>
 
       {/* Chatbot RIFF-AI (Bisa digeser) */}
-      <DraggableChatbot />
-
+      <DraggableChatbot onOpenChat={() => setIsChatOpen(true)} />
+      {isChatOpen && <Chatbot onClose={() => setIsChatOpen(false)} />}
       <Footer />
     </div>
   );
